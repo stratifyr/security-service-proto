@@ -51,14 +51,15 @@ message GetHistoricalDataResponse {
 }
 
 message UpsertSecurityRequest {
-  string isin = 1;
-  string symbol = 2;
-  string industry = 3;
-  string name = 4;
-  string image = 5;
-  double ltp = 6;
-  int64 volume = 7;
-  int64 free_float_shares = 8;
+  int32 exchange_id = 1;
+  string isin = 2;
+  string symbol = 3;
+  string industry = 4;
+  string name = 5;
+  string image = 6;
+  double ltp = 7;
+  int64 volume = 8;
+  int64 free_float_shares = 9;
 }
 
 message UpsertSecurityResponse {
@@ -139,9 +140,12 @@ message Security {
   int64 volume = 8;
   int64 free_float_shares = 9;
   double previous_close = 10;
-  string created_at = 11;
-  string updated_at = 12;
-  MarketData market_data = 13;
+  string exchange = 11;
+  string currency = 12;
+  double forex_rate = 13;
+  string created_at = 14;
+  string updated_at = 15;
+  MarketData market_data = 16;
 }
 
 message MarketData {
