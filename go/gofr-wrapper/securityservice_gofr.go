@@ -39,6 +39,7 @@ type SecurityServiceServerWithGofr interface {
 	UpsertIndexStat(*gofr.Context) (any, error)
 	GetMarketDataJobs(*gofr.Context) (any, error)
 	UpdateMarketDataJob(*gofr.Context) (any, error)
+	UpsertExchange(*gofr.Context) (any, error)
 }
 
 // SecurityServiceServerWrapper wraps the server and handles request and response logic
@@ -223,6 +224,22 @@ func (h *SecurityServiceServerWrapper) UpdateMarketDataJob(ctx context.Context, 
 	}
 
 	resp, ok := res.(*pb.UpdateMarketDataJobResponse)
+	if !ok {
+		return nil, status.Errorf(codes.Unknown, "unexpected response type %T", res)
+	}
+
+	return resp, nil
+}
+// Unary method handler for UpsertExchange
+func (h *SecurityServiceServerWrapper) UpsertExchange(ctx context.Context, req *pb.UpsertExchangeRequest) (*pb.UpsertExchangeResponse, error) {
+	gctx := h.getGofrContext(ctx, &UpsertExchangeRequestWrapper{ctx: ctx, UpsertExchangeRequest: req})
+
+	res, err := h.server.UpsertExchange(gctx)
+	if err != nil {
+		return nil, err
+	}
+
+	resp, ok := res.(*pb.UpsertExchangeResponse)
 	if !ok {
 		return nil, status.Errorf(codes.Unknown, "unexpected response type %T", res)
 	}

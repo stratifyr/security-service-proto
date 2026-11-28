@@ -55,3 +55,6 @@ func (s *SecurityServiceGoFrServer) UpsertIndexStat(ctx *gofr.Context) (any, err
 func (s *SecurityServiceGoFrServer) UpdateMarketDataJob(ctx *gofr.Context) (any, error) {
 	return &pb.UpdateMarketDataJobResponse{}, nil
 }
+func (s *SecurityServiceGoFrServer) UpsertExchange(ctx *gofr.Context) (any, error) {
+	return &pb.UpsertExchangeResponse{}, nil
+}

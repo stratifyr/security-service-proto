@@ -16,6 +16,7 @@ service SecurityService {
   rpc UpsertIndexStat(UpsertIndexStatRequest) returns (UpsertIndexStatResponse);
   rpc GetMarketDataJobs(GetMarketDataJobsRequest) returns (GetMarketDataJobsResponse);
   rpc UpdateMarketDataJob(UpdateMarketDataJobRequest) returns (UpdateMarketDataJobResponse);
+  rpc UpsertExchange(UpsertExchangeRequest) returns (UpsertExchangeResponse);
 }
 
 message GetMarketDaysRequest {
@@ -131,6 +132,16 @@ message UpdateMarketDataJobResponse {
   MarketDataJob market_data_job = 1;
 }
 
+message UpsertExchangeRequest {
+  string name = 1;
+  string currency = 2;
+  double forex_rate = 3;
+}
+
+message UpsertExchangeResponse {
+  Exchange exchange = 1;
+}
+
 message Security {
   int32 id = 1;
   string isin = 2;
@@ -189,13 +200,14 @@ message SecurityStat {
 
 message Index {
   int32 id = 1;
-  string name = 2;
-  double value = 3;
-  double previous_close = 4;
-  string created_at = 5;
-  string updated_at = 6;
-  IndexMarketData market_data = 7;
-  repeated IndexConstituent constituents = 8;
+  string exchange = 2;
+  string name = 3;
+  double value = 4;
+  double previous_close = 5;
+  string created_at = 6;
+  string updated_at = 7;
+  IndexMarketData market_data = 8;
+  repeated IndexConstituent constituents = 9;
 }
 
 message IndexMarketData {
@@ -238,6 +250,15 @@ message MarketDataJob {
   string type = 2;
   string status = 3;
   bytes logs = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+message Exchange {
+  int32 id = 1;
+  string name = 2;
+  string currency = 3;
+  double forex_rate = 4;
   string created_at = 5;
   string updated_at = 6;
 }
