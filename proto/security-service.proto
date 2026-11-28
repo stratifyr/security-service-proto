@@ -19,8 +19,9 @@ service SecurityService {
 }
 
 message GetMarketDaysRequest {
-  string start_date = 1;
-  string end_date = 2;
+  string exchange = 1;
+  string start_date = 2;
+  string end_date = 3;
 }
 
 message GetMarketDaysResponse {
@@ -88,9 +89,10 @@ message GetIndicesResponse {
 }
 
 message UpsertIndexRequest {
-  string name = 1;
-  double value = 2;
-  repeated int32 security_ids = 3;
+  int32 exchange_id = 1;
+  string name = 2;
+  double value = 3;
+  repeated int32 security_ids = 4;
 }
 
 message UpsertIndexResponse {
