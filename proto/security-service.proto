@@ -17,6 +17,7 @@ service SecurityService {
   rpc GetMarketDataJobs(GetMarketDataJobsRequest) returns (GetMarketDataJobsResponse);
   rpc UpdateMarketDataJob(UpdateMarketDataJobRequest) returns (UpdateMarketDataJobResponse);
   rpc UpsertExchange(UpsertExchangeRequest) returns (UpsertExchangeResponse);
+  rpc GetIndexHistoricalData(GetIndexHistoricalDataRequest) returns (GetIndexHistoricalDataResponse);
 }
 
 message GetMarketDaysRequest {
@@ -140,6 +141,15 @@ message UpsertExchangeRequest {
 
 message UpsertExchangeResponse {
   Exchange exchange = 1;
+}
+
+message GetIndexHistoricalDataRequest {
+  int32 index_id = 1;
+}
+
+message GetIndexHistoricalDataResponse {
+  repeated IndexMarketData market_data = 1;
+  int32 total = 2;
 }
 
 message Security {

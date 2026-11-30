@@ -590,3 +590,51 @@ func (h *UpsertExchangeRequestWrapper) HostName() string {
 func (h *UpsertExchangeRequestWrapper) Params(s string) []string {
 	return nil
 }
+
+type GetIndexHistoricalDataRequestWrapper struct {
+	ctx context.Context
+	*pb.GetIndexHistoricalDataRequest
+}
+
+func (h *GetIndexHistoricalDataRequestWrapper) Context() context.Context {
+	return h.ctx
+}
+
+func (h *GetIndexHistoricalDataRequestWrapper) Param(s string) string {
+	return ""
+}
+
+func (h *GetIndexHistoricalDataRequestWrapper) PathParam(s string) string {
+	return ""
+}
+
+func (h *GetIndexHistoricalDataRequestWrapper) Bind(p interface{}) error {
+	ptr := reflect.ValueOf(p)
+	if ptr.Kind() != reflect.Ptr {
+		return fmt.Errorf("expected a pointer, got %T", p)
+	}
+
+	hValue := reflect.ValueOf(h.GetIndexHistoricalDataRequest).Elem()
+	ptrValue := ptr.Elem()
+
+	for i := 0; i < hValue.NumField(); i++ {
+		field := hValue.Type().Field(i)
+		if field.Name == "state" || field.Name == "sizeCache" || field.Name == "unknownFields" {
+			continue
+		}
+
+		if field.IsExported() {
+			ptrValue.Field(i).Set(hValue.Field(i))
+		}
+	}
+
+	return nil
+}
+
+func (h *GetIndexHistoricalDataRequestWrapper) HostName() string {
+	return ""
+}
+
+func (h *GetIndexHistoricalDataRequestWrapper) Params(s string) []string {
+	return nil
+}

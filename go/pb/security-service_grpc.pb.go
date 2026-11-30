@@ -34,6 +34,7 @@ type SecurityServiceClient interface {
 	GetMarketDataJobs(ctx context.Context, in *GetMarketDataJobsRequest, opts ...grpc.CallOption) (*GetMarketDataJobsResponse, error)
 	UpdateMarketDataJob(ctx context.Context, in *UpdateMarketDataJobRequest, opts ...grpc.CallOption) (*UpdateMarketDataJobResponse, error)
 	UpsertExchange(ctx context.Context, in *UpsertExchangeRequest, opts ...grpc.CallOption) (*UpsertExchangeResponse, error)
+	GetIndexHistoricalData(ctx context.Context, in *GetIndexHistoricalDataRequest, opts ...grpc.CallOption) (*GetIndexHistoricalDataResponse, error)
 }
 
 type securityServiceClient struct {
@@ -152,6 +153,15 @@ func (c *securityServiceClient) UpsertExchange(ctx context.Context, in *UpsertEx
 	return out, nil
 }
 
+func (c *securityServiceClient) GetIndexHistoricalData(ctx context.Context, in *GetIndexHistoricalDataRequest, opts ...grpc.CallOption) (*GetIndexHistoricalDataResponse, error) {
+	out := new(GetIndexHistoricalDataResponse)
+	err := c.cc.Invoke(ctx, "/security.SecurityService/GetIndexHistoricalData", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SecurityServiceServer is the server API for SecurityService service.
 // All implementations must embed UnimplementedSecurityServiceServer
 // for forward compatibility
@@ -168,6 +178,7 @@ type SecurityServiceServer interface {
 	GetMarketDataJobs(context.Context, *GetMarketDataJobsRequest) (*GetMarketDataJobsResponse, error)
 	UpdateMarketDataJob(context.Context, *UpdateMarketDataJobRequest) (*UpdateMarketDataJobResponse, error)
 	UpsertExchange(context.Context, *UpsertExchangeRequest) (*UpsertExchangeResponse, error)
+	GetIndexHistoricalData(context.Context, *GetIndexHistoricalDataRequest) (*GetIndexHistoricalDataResponse, error)
 	mustEmbedUnimplementedSecurityServiceServer()
 }
 
@@ -210,6 +221,9 @@ func (UnimplementedSecurityServiceServer) UpdateMarketDataJob(context.Context, *
 }
 func (UnimplementedSecurityServiceServer) UpsertExchange(context.Context, *UpsertExchangeRequest) (*UpsertExchangeResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpsertExchange not implemented")
+}
+func (UnimplementedSecurityServiceServer) GetIndexHistoricalData(context.Context, *GetIndexHistoricalDataRequest) (*GetIndexHistoricalDataResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetIndexHistoricalData not implemented")
 }
 func (UnimplementedSecurityServiceServer) mustEmbedUnimplementedSecurityServiceServer() {}
 
@@ -440,6 +454,24 @@ func _SecurityService_UpsertExchange_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SecurityService_GetIndexHistoricalData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetIndexHistoricalDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SecurityServiceServer).GetIndexHistoricalData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/security.SecurityService/GetIndexHistoricalData",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SecurityServiceServer).GetIndexHistoricalData(ctx, req.(*GetIndexHistoricalDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SecurityService_ServiceDesc is the grpc.ServiceDesc for SecurityService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -494,6 +526,10 @@ var SecurityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpsertExchange",
 			Handler:    _SecurityService_UpsertExchange_Handler,
+		},
+		{
+			MethodName: "GetIndexHistoricalData",
+			Handler:    _SecurityService_GetIndexHistoricalData_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

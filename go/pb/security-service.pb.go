@@ -1385,6 +1385,108 @@ func (x *UpsertExchangeResponse) GetExchange() *Exchange {
 	return nil
 }
 
+type GetIndexHistoricalDataRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	IndexId int32 `protobuf:"varint,1,opt,name=index_id,json=indexId,proto3" json:"index_id,omitempty"`
+}
+
+func (x *GetIndexHistoricalDataRequest) Reset() {
+	*x = GetIndexHistoricalDataRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_security_service_proto_msgTypes[24]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetIndexHistoricalDataRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetIndexHistoricalDataRequest) ProtoMessage() {}
+
+func (x *GetIndexHistoricalDataRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_security_service_proto_msgTypes[24]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetIndexHistoricalDataRequest.ProtoReflect.Descriptor instead.
+func (*GetIndexHistoricalDataRequest) Descriptor() ([]byte, []int) {
+	return file_security_service_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *GetIndexHistoricalDataRequest) GetIndexId() int32 {
+	if x != nil {
+		return x.IndexId
+	}
+	return 0
+}
+
+type GetIndexHistoricalDataResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	MarketData []*IndexMarketData `protobuf:"bytes,1,rep,name=market_data,json=marketData,proto3" json:"market_data,omitempty"`
+	Total      int32              `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+}
+
+func (x *GetIndexHistoricalDataResponse) Reset() {
+	*x = GetIndexHistoricalDataResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_security_service_proto_msgTypes[25]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetIndexHistoricalDataResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetIndexHistoricalDataResponse) ProtoMessage() {}
+
+func (x *GetIndexHistoricalDataResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_security_service_proto_msgTypes[25]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetIndexHistoricalDataResponse.ProtoReflect.Descriptor instead.
+func (*GetIndexHistoricalDataResponse) Descriptor() ([]byte, []int) {
+	return file_security_service_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *GetIndexHistoricalDataResponse) GetMarketData() []*IndexMarketData {
+	if x != nil {
+		return x.MarketData
+	}
+	return nil
+}
+
+func (x *GetIndexHistoricalDataResponse) GetTotal() int32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
 type Security struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -1411,7 +1513,7 @@ type Security struct {
 func (x *Security) Reset() {
 	*x = Security{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[24]
+		mi := &file_security_service_proto_msgTypes[26]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1424,7 +1526,7 @@ func (x *Security) String() string {
 func (*Security) ProtoMessage() {}
 
 func (x *Security) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[24]
+	mi := &file_security_service_proto_msgTypes[26]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1437,7 +1539,7 @@ func (x *Security) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Security.ProtoReflect.Descriptor instead.
 func (*Security) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{24}
+	return file_security_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *Security) GetId() int32 {
@@ -1569,7 +1671,7 @@ type MarketData struct {
 func (x *MarketData) Reset() {
 	*x = MarketData{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[25]
+		mi := &file_security_service_proto_msgTypes[27]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1582,7 +1684,7 @@ func (x *MarketData) String() string {
 func (*MarketData) ProtoMessage() {}
 
 func (x *MarketData) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[25]
+	mi := &file_security_service_proto_msgTypes[27]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1595,7 +1697,7 @@ func (x *MarketData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketData.ProtoReflect.Descriptor instead.
 func (*MarketData) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{25}
+	return file_security_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *MarketData) GetDate() string {
@@ -1660,7 +1762,7 @@ type SecurityMetric struct {
 func (x *SecurityMetric) Reset() {
 	*x = SecurityMetric{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[26]
+		mi := &file_security_service_proto_msgTypes[28]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1673,7 +1775,7 @@ func (x *SecurityMetric) String() string {
 func (*SecurityMetric) ProtoMessage() {}
 
 func (x *SecurityMetric) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[26]
+	mi := &file_security_service_proto_msgTypes[28]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1686,7 +1788,7 @@ func (x *SecurityMetric) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecurityMetric.ProtoReflect.Descriptor instead.
 func (*SecurityMetric) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{26}
+	return file_security_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SecurityMetric) GetId() int32 {
@@ -1725,7 +1827,7 @@ type Metric struct {
 func (x *Metric) Reset() {
 	*x = Metric{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[27]
+		mi := &file_security_service_proto_msgTypes[29]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1738,7 +1840,7 @@ func (x *Metric) String() string {
 func (*Metric) ProtoMessage() {}
 
 func (x *Metric) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[27]
+	mi := &file_security_service_proto_msgTypes[29]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1751,7 +1853,7 @@ func (x *Metric) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Metric.ProtoReflect.Descriptor instead.
 func (*Metric) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{27}
+	return file_security_service_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Metric) GetId() int32 {
@@ -1809,7 +1911,7 @@ type SecurityStat struct {
 func (x *SecurityStat) Reset() {
 	*x = SecurityStat{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[28]
+		mi := &file_security_service_proto_msgTypes[30]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1822,7 +1924,7 @@ func (x *SecurityStat) String() string {
 func (*SecurityStat) ProtoMessage() {}
 
 func (x *SecurityStat) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[28]
+	mi := &file_security_service_proto_msgTypes[30]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1835,7 +1937,7 @@ func (x *SecurityStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SecurityStat.ProtoReflect.Descriptor instead.
 func (*SecurityStat) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{28}
+	return file_security_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *SecurityStat) GetId() int32 {
@@ -1927,7 +2029,7 @@ type Index struct {
 func (x *Index) Reset() {
 	*x = Index{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[29]
+		mi := &file_security_service_proto_msgTypes[31]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1940,7 +2042,7 @@ func (x *Index) String() string {
 func (*Index) ProtoMessage() {}
 
 func (x *Index) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[29]
+	mi := &file_security_service_proto_msgTypes[31]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1953,7 +2055,7 @@ func (x *Index) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Index.ProtoReflect.Descriptor instead.
 func (*Index) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{29}
+	return file_security_service_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *Index) GetId() int32 {
@@ -2034,7 +2136,7 @@ type IndexMarketData struct {
 func (x *IndexMarketData) Reset() {
 	*x = IndexMarketData{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[30]
+		mi := &file_security_service_proto_msgTypes[32]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2047,7 +2149,7 @@ func (x *IndexMarketData) String() string {
 func (*IndexMarketData) ProtoMessage() {}
 
 func (x *IndexMarketData) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[30]
+	mi := &file_security_service_proto_msgTypes[32]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2060,7 +2162,7 @@ func (x *IndexMarketData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IndexMarketData.ProtoReflect.Descriptor instead.
 func (*IndexMarketData) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{30}
+	return file_security_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *IndexMarketData) GetDate() string {
@@ -2120,7 +2222,7 @@ type IndexConstituent struct {
 func (x *IndexConstituent) Reset() {
 	*x = IndexConstituent{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[31]
+		mi := &file_security_service_proto_msgTypes[33]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2133,7 +2235,7 @@ func (x *IndexConstituent) String() string {
 func (*IndexConstituent) ProtoMessage() {}
 
 func (x *IndexConstituent) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[31]
+	mi := &file_security_service_proto_msgTypes[33]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2146,7 +2248,7 @@ func (x *IndexConstituent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IndexConstituent.ProtoReflect.Descriptor instead.
 func (*IndexConstituent) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{31}
+	return file_security_service_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *IndexConstituent) GetId() int32 {
@@ -2252,7 +2354,7 @@ type IndexStat struct {
 func (x *IndexStat) Reset() {
 	*x = IndexStat{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[32]
+		mi := &file_security_service_proto_msgTypes[34]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2265,7 +2367,7 @@ func (x *IndexStat) String() string {
 func (*IndexStat) ProtoMessage() {}
 
 func (x *IndexStat) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[32]
+	mi := &file_security_service_proto_msgTypes[34]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2278,7 +2380,7 @@ func (x *IndexStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IndexStat.ProtoReflect.Descriptor instead.
 func (*IndexStat) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{32}
+	return file_security_service_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *IndexStat) GetId() int32 {
@@ -2360,7 +2462,7 @@ type MarketDataJob struct {
 func (x *MarketDataJob) Reset() {
 	*x = MarketDataJob{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[33]
+		mi := &file_security_service_proto_msgTypes[35]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2373,7 +2475,7 @@ func (x *MarketDataJob) String() string {
 func (*MarketDataJob) ProtoMessage() {}
 
 func (x *MarketDataJob) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[33]
+	mi := &file_security_service_proto_msgTypes[35]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2386,7 +2488,7 @@ func (x *MarketDataJob) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketDataJob.ProtoReflect.Descriptor instead.
 func (*MarketDataJob) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{33}
+	return file_security_service_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *MarketDataJob) GetId() int32 {
@@ -2447,7 +2549,7 @@ type Exchange struct {
 func (x *Exchange) Reset() {
 	*x = Exchange{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_security_service_proto_msgTypes[34]
+		mi := &file_security_service_proto_msgTypes[36]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -2460,7 +2562,7 @@ func (x *Exchange) String() string {
 func (*Exchange) ProtoMessage() {}
 
 func (x *Exchange) ProtoReflect() protoreflect.Message {
-	mi := &file_security_service_proto_msgTypes[34]
+	mi := &file_security_service_proto_msgTypes[36]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2473,7 +2575,7 @@ func (x *Exchange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Exchange.ProtoReflect.Descriptor instead.
 func (*Exchange) Descriptor() ([]byte, []int) {
-	return file_security_service_proto_rawDescGZIP(), []int{34}
+	return file_security_service_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *Exchange) GetId() int32 {
@@ -2662,7 +2764,18 @@ var file_security_service_proto_rawDesc = []byte{
 	0x73, 0x65, 0x12, 0x2e, 0x0a, 0x08, 0x65, 0x78, 0x63, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x18, 0x01,
 	0x20, 0x01, 0x28, 0x0b, 0x32, 0x12, 0x2e, 0x73, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2e,
 	0x45, 0x78, 0x63, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x08, 0x65, 0x78, 0x63, 0x68, 0x61, 0x6e,
-	0x67, 0x65, 0x22, 0xd5, 0x03, 0x0a, 0x08, 0x53, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x12,
+	0x67, 0x65, 0x22, 0x3a, 0x0a, 0x1d, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x64, 0x65, 0x78, 0x48, 0x69,
+	0x73, 0x74, 0x6f, 0x72, 0x69, 0x63, 0x61, 0x6c, 0x44, 0x61, 0x74, 0x61, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x12, 0x19, 0x0a, 0x08, 0x69, 0x6e, 0x64, 0x65, 0x78, 0x5f, 0x69, 0x64, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x05, 0x52, 0x07, 0x69, 0x6e, 0x64, 0x65, 0x78, 0x49, 0x64, 0x22, 0x72,
+	0x0a, 0x1e, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x64, 0x65, 0x78, 0x48, 0x69, 0x73, 0x74, 0x6f, 0x72,
+	0x69, 0x63, 0x61, 0x6c, 0x44, 0x61, 0x74, 0x61, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x12, 0x3a, 0x0a, 0x0b, 0x6d, 0x61, 0x72, 0x6b, 0x65, 0x74, 0x5f, 0x64, 0x61, 0x74, 0x61, 0x18,
+	0x01, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x19, 0x2e, 0x73, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79,
+	0x2e, 0x49, 0x6e, 0x64, 0x65, 0x78, 0x4d, 0x61, 0x72, 0x6b, 0x65, 0x74, 0x44, 0x61, 0x74, 0x61,
+	0x52, 0x0a, 0x6d, 0x61, 0x72, 0x6b, 0x65, 0x74, 0x44, 0x61, 0x74, 0x61, 0x12, 0x14, 0x0a, 0x05,
+	0x74, 0x6f, 0x74, 0x61, 0x6c, 0x18, 0x02, 0x20, 0x01, 0x28, 0x05, 0x52, 0x05, 0x74, 0x6f, 0x74,
+	0x61, 0x6c, 0x22, 0xd5, 0x03, 0x0a, 0x08, 0x53, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x12,
 	0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x05, 0x52, 0x02, 0x69, 0x64, 0x12,
 	0x12, 0x0a, 0x04, 0x69, 0x73, 0x69, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x69,
 	0x73, 0x69, 0x6e, 0x12, 0x16, 0x0a, 0x06, 0x73, 0x79, 0x6d, 0x62, 0x6f, 0x6c, 0x18, 0x03, 0x20,
@@ -2815,7 +2928,7 @@ var file_security_service_proto_rawDesc = []byte{
 	0x0a, 0x0a, 0x63, 0x72, 0x65, 0x61, 0x74, 0x65, 0x64, 0x5f, 0x61, 0x74, 0x18, 0x05, 0x20, 0x01,
 	0x28, 0x09, 0x52, 0x09, 0x63, 0x72, 0x65, 0x61, 0x74, 0x65, 0x64, 0x41, 0x74, 0x12, 0x1d, 0x0a,
 	0x0a, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x64, 0x5f, 0x61, 0x74, 0x18, 0x06, 0x20, 0x01, 0x28,
-	0x09, 0x52, 0x09, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x64, 0x41, 0x74, 0x32, 0x96, 0x08, 0x0a,
+	0x09, 0x52, 0x09, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x64, 0x41, 0x74, 0x32, 0x83, 0x09, 0x0a,
 	0x0f, 0x53, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65,
 	0x12, 0x50, 0x0a, 0x0d, 0x47, 0x65, 0x74, 0x4d, 0x61, 0x72, 0x6b, 0x65, 0x74, 0x44, 0x61, 0x79,
 	0x73, 0x12, 0x1e, 0x2e, 0x73, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2e, 0x47, 0x65, 0x74,
@@ -2881,11 +2994,18 @@ var file_security_service_proto_rawDesc = []byte{
 	0x73, 0x65, 0x72, 0x74, 0x45, 0x78, 0x63, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75,
 	0x65, 0x73, 0x74, 0x1a, 0x20, 0x2e, 0x73, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2e, 0x55,
 	0x70, 0x73, 0x65, 0x72, 0x74, 0x45, 0x78, 0x63, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x3e, 0x5a, 0x3c, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e,
-	0x63, 0x6f, 0x6d, 0x2f, 0x73, 0x74, 0x72, 0x61, 0x74, 0x69, 0x66, 0x79, 0x72, 0x2f, 0x73, 0x65,
-	0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2d, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x2f, 0x69,
-	0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x68, 0x61, 0x6e, 0x64, 0x6c, 0x65, 0x72, 0x73,
-	0x2f, 0x67, 0x72, 0x70, 0x63, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6b, 0x0a, 0x16, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x64, 0x65,
+	0x78, 0x48, 0x69, 0x73, 0x74, 0x6f, 0x72, 0x69, 0x63, 0x61, 0x6c, 0x44, 0x61, 0x74, 0x61, 0x12,
+	0x27, 0x2e, 0x73, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2e, 0x47, 0x65, 0x74, 0x49, 0x6e,
+	0x64, 0x65, 0x78, 0x48, 0x69, 0x73, 0x74, 0x6f, 0x72, 0x69, 0x63, 0x61, 0x6c, 0x44, 0x61, 0x74,
+	0x61, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x73, 0x65, 0x63, 0x75, 0x72,
+	0x69, 0x74, 0x79, 0x2e, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x64, 0x65, 0x78, 0x48, 0x69, 0x73, 0x74,
+	0x6f, 0x72, 0x69, 0x63, 0x61, 0x6c, 0x44, 0x61, 0x74, 0x61, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x42, 0x3e, 0x5a, 0x3c, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d,
+	0x2f, 0x73, 0x74, 0x72, 0x61, 0x74, 0x69, 0x66, 0x79, 0x72, 0x2f, 0x73, 0x65, 0x63, 0x75, 0x72,
+	0x69, 0x74, 0x79, 0x2d, 0x73, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x2f, 0x69, 0x6e, 0x74, 0x65,
+	0x72, 0x6e, 0x61, 0x6c, 0x2f, 0x68, 0x61, 0x6e, 0x64, 0x6c, 0x65, 0x72, 0x73, 0x2f, 0x67, 0x72,
+	0x70, 0x63, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -2900,89 +3020,94 @@ func file_security_service_proto_rawDescGZIP() []byte {
 	return file_security_service_proto_rawDescData
 }
 
-var file_security_service_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_security_service_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
 var file_security_service_proto_goTypes = []interface{}{
-	(*GetMarketDaysRequest)(nil),        // 0: security.GetMarketDaysRequest
-	(*GetMarketDaysResponse)(nil),       // 1: security.GetMarketDaysResponse
-	(*GetMetricsRequest)(nil),           // 2: security.GetMetricsRequest
-	(*GetMetricsResponse)(nil),          // 3: security.GetMetricsResponse
-	(*GetSecuritiesRequest)(nil),        // 4: security.GetSecuritiesRequest
-	(*GetSecuritiesResponse)(nil),       // 5: security.GetSecuritiesResponse
-	(*GetHistoricalDataRequest)(nil),    // 6: security.GetHistoricalDataRequest
-	(*GetHistoricalDataResponse)(nil),   // 7: security.GetHistoricalDataResponse
-	(*UpsertSecurityRequest)(nil),       // 8: security.UpsertSecurityRequest
-	(*UpsertSecurityResponse)(nil),      // 9: security.UpsertSecurityResponse
-	(*UpsertSecurityStatRequest)(nil),   // 10: security.UpsertSecurityStatRequest
-	(*UpsertSecurityStatResponse)(nil),  // 11: security.UpsertSecurityStatResponse
-	(*GetIndicesRequest)(nil),           // 12: security.GetIndicesRequest
-	(*GetIndicesResponse)(nil),          // 13: security.GetIndicesResponse
-	(*UpsertIndexRequest)(nil),          // 14: security.UpsertIndexRequest
-	(*UpsertIndexResponse)(nil),         // 15: security.UpsertIndexResponse
-	(*UpsertIndexStatRequest)(nil),      // 16: security.UpsertIndexStatRequest
-	(*UpsertIndexStatResponse)(nil),     // 17: security.UpsertIndexStatResponse
-	(*GetMarketDataJobsRequest)(nil),    // 18: security.GetMarketDataJobsRequest
-	(*GetMarketDataJobsResponse)(nil),   // 19: security.GetMarketDataJobsResponse
-	(*UpdateMarketDataJobRequest)(nil),  // 20: security.UpdateMarketDataJobRequest
-	(*UpdateMarketDataJobResponse)(nil), // 21: security.UpdateMarketDataJobResponse
-	(*UpsertExchangeRequest)(nil),       // 22: security.UpsertExchangeRequest
-	(*UpsertExchangeResponse)(nil),      // 23: security.UpsertExchangeResponse
-	(*Security)(nil),                    // 24: security.Security
-	(*MarketData)(nil),                  // 25: security.MarketData
-	(*SecurityMetric)(nil),              // 26: security.SecurityMetric
-	(*Metric)(nil),                      // 27: security.Metric
-	(*SecurityStat)(nil),                // 28: security.SecurityStat
-	(*Index)(nil),                       // 29: security.Index
-	(*IndexMarketData)(nil),             // 30: security.IndexMarketData
-	(*IndexConstituent)(nil),            // 31: security.IndexConstituent
-	(*IndexStat)(nil),                   // 32: security.IndexStat
-	(*MarketDataJob)(nil),               // 33: security.MarketDataJob
-	(*Exchange)(nil),                    // 34: security.Exchange
+	(*GetMarketDaysRequest)(nil),           // 0: security.GetMarketDaysRequest
+	(*GetMarketDaysResponse)(nil),          // 1: security.GetMarketDaysResponse
+	(*GetMetricsRequest)(nil),              // 2: security.GetMetricsRequest
+	(*GetMetricsResponse)(nil),             // 3: security.GetMetricsResponse
+	(*GetSecuritiesRequest)(nil),           // 4: security.GetSecuritiesRequest
+	(*GetSecuritiesResponse)(nil),          // 5: security.GetSecuritiesResponse
+	(*GetHistoricalDataRequest)(nil),       // 6: security.GetHistoricalDataRequest
+	(*GetHistoricalDataResponse)(nil),      // 7: security.GetHistoricalDataResponse
+	(*UpsertSecurityRequest)(nil),          // 8: security.UpsertSecurityRequest
+	(*UpsertSecurityResponse)(nil),         // 9: security.UpsertSecurityResponse
+	(*UpsertSecurityStatRequest)(nil),      // 10: security.UpsertSecurityStatRequest
+	(*UpsertSecurityStatResponse)(nil),     // 11: security.UpsertSecurityStatResponse
+	(*GetIndicesRequest)(nil),              // 12: security.GetIndicesRequest
+	(*GetIndicesResponse)(nil),             // 13: security.GetIndicesResponse
+	(*UpsertIndexRequest)(nil),             // 14: security.UpsertIndexRequest
+	(*UpsertIndexResponse)(nil),            // 15: security.UpsertIndexResponse
+	(*UpsertIndexStatRequest)(nil),         // 16: security.UpsertIndexStatRequest
+	(*UpsertIndexStatResponse)(nil),        // 17: security.UpsertIndexStatResponse
+	(*GetMarketDataJobsRequest)(nil),       // 18: security.GetMarketDataJobsRequest
+	(*GetMarketDataJobsResponse)(nil),      // 19: security.GetMarketDataJobsResponse
+	(*UpdateMarketDataJobRequest)(nil),     // 20: security.UpdateMarketDataJobRequest
+	(*UpdateMarketDataJobResponse)(nil),    // 21: security.UpdateMarketDataJobResponse
+	(*UpsertExchangeRequest)(nil),          // 22: security.UpsertExchangeRequest
+	(*UpsertExchangeResponse)(nil),         // 23: security.UpsertExchangeResponse
+	(*GetIndexHistoricalDataRequest)(nil),  // 24: security.GetIndexHistoricalDataRequest
+	(*GetIndexHistoricalDataResponse)(nil), // 25: security.GetIndexHistoricalDataResponse
+	(*Security)(nil),                       // 26: security.Security
+	(*MarketData)(nil),                     // 27: security.MarketData
+	(*SecurityMetric)(nil),                 // 28: security.SecurityMetric
+	(*Metric)(nil),                         // 29: security.Metric
+	(*SecurityStat)(nil),                   // 30: security.SecurityStat
+	(*Index)(nil),                          // 31: security.Index
+	(*IndexMarketData)(nil),                // 32: security.IndexMarketData
+	(*IndexConstituent)(nil),               // 33: security.IndexConstituent
+	(*IndexStat)(nil),                      // 34: security.IndexStat
+	(*MarketDataJob)(nil),                  // 35: security.MarketDataJob
+	(*Exchange)(nil),                       // 36: security.Exchange
 }
 var file_security_service_proto_depIdxs = []int32{
-	27, // 0: security.GetMetricsResponse.metrics:type_name -> security.Metric
-	24, // 1: security.GetSecuritiesResponse.securities:type_name -> security.Security
-	25, // 2: security.GetHistoricalDataResponse.market_data:type_name -> security.MarketData
-	24, // 3: security.UpsertSecurityResponse.security:type_name -> security.Security
-	28, // 4: security.UpsertSecurityStatResponse.security_stat:type_name -> security.SecurityStat
-	29, // 5: security.GetIndicesResponse.indices:type_name -> security.Index
-	29, // 6: security.UpsertIndexResponse.index:type_name -> security.Index
-	32, // 7: security.UpsertIndexStatResponse.index_stat:type_name -> security.IndexStat
-	33, // 8: security.GetMarketDataJobsResponse.market_data_jobs:type_name -> security.MarketDataJob
-	33, // 9: security.UpdateMarketDataJobResponse.market_data_job:type_name -> security.MarketDataJob
-	34, // 10: security.UpsertExchangeResponse.exchange:type_name -> security.Exchange
-	25, // 11: security.Security.market_data:type_name -> security.MarketData
-	26, // 12: security.MarketData.metrics:type_name -> security.SecurityMetric
-	30, // 13: security.Index.market_data:type_name -> security.IndexMarketData
-	31, // 14: security.Index.constituents:type_name -> security.IndexConstituent
-	0,  // 15: security.SecurityService.GetMarketDays:input_type -> security.GetMarketDaysRequest
-	2,  // 16: security.SecurityService.GetMetrics:input_type -> security.GetMetricsRequest
-	4,  // 17: security.SecurityService.GetSecurities:input_type -> security.GetSecuritiesRequest
-	6,  // 18: security.SecurityService.GetHistoricalData:input_type -> security.GetHistoricalDataRequest
-	8,  // 19: security.SecurityService.UpsertSecurity:input_type -> security.UpsertSecurityRequest
-	10, // 20: security.SecurityService.UpsertSecurityStat:input_type -> security.UpsertSecurityStatRequest
-	12, // 21: security.SecurityService.GetIndices:input_type -> security.GetIndicesRequest
-	14, // 22: security.SecurityService.UpsertIndex:input_type -> security.UpsertIndexRequest
-	16, // 23: security.SecurityService.UpsertIndexStat:input_type -> security.UpsertIndexStatRequest
-	18, // 24: security.SecurityService.GetMarketDataJobs:input_type -> security.GetMarketDataJobsRequest
-	20, // 25: security.SecurityService.UpdateMarketDataJob:input_type -> security.UpdateMarketDataJobRequest
-	22, // 26: security.SecurityService.UpsertExchange:input_type -> security.UpsertExchangeRequest
-	1,  // 27: security.SecurityService.GetMarketDays:output_type -> security.GetMarketDaysResponse
-	3,  // 28: security.SecurityService.GetMetrics:output_type -> security.GetMetricsResponse
-	5,  // 29: security.SecurityService.GetSecurities:output_type -> security.GetSecuritiesResponse
-	7,  // 30: security.SecurityService.GetHistoricalData:output_type -> security.GetHistoricalDataResponse
-	9,  // 31: security.SecurityService.UpsertSecurity:output_type -> security.UpsertSecurityResponse
-	11, // 32: security.SecurityService.UpsertSecurityStat:output_type -> security.UpsertSecurityStatResponse
-	13, // 33: security.SecurityService.GetIndices:output_type -> security.GetIndicesResponse
-	15, // 34: security.SecurityService.UpsertIndex:output_type -> security.UpsertIndexResponse
-	17, // 35: security.SecurityService.UpsertIndexStat:output_type -> security.UpsertIndexStatResponse
-	19, // 36: security.SecurityService.GetMarketDataJobs:output_type -> security.GetMarketDataJobsResponse
-	21, // 37: security.SecurityService.UpdateMarketDataJob:output_type -> security.UpdateMarketDataJobResponse
-	23, // 38: security.SecurityService.UpsertExchange:output_type -> security.UpsertExchangeResponse
-	27, // [27:39] is the sub-list for method output_type
-	15, // [15:27] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	29, // 0: security.GetMetricsResponse.metrics:type_name -> security.Metric
+	26, // 1: security.GetSecuritiesResponse.securities:type_name -> security.Security
+	27, // 2: security.GetHistoricalDataResponse.market_data:type_name -> security.MarketData
+	26, // 3: security.UpsertSecurityResponse.security:type_name -> security.Security
+	30, // 4: security.UpsertSecurityStatResponse.security_stat:type_name -> security.SecurityStat
+	31, // 5: security.GetIndicesResponse.indices:type_name -> security.Index
+	31, // 6: security.UpsertIndexResponse.index:type_name -> security.Index
+	34, // 7: security.UpsertIndexStatResponse.index_stat:type_name -> security.IndexStat
+	35, // 8: security.GetMarketDataJobsResponse.market_data_jobs:type_name -> security.MarketDataJob
+	35, // 9: security.UpdateMarketDataJobResponse.market_data_job:type_name -> security.MarketDataJob
+	36, // 10: security.UpsertExchangeResponse.exchange:type_name -> security.Exchange
+	32, // 11: security.GetIndexHistoricalDataResponse.market_data:type_name -> security.IndexMarketData
+	27, // 12: security.Security.market_data:type_name -> security.MarketData
+	28, // 13: security.MarketData.metrics:type_name -> security.SecurityMetric
+	32, // 14: security.Index.market_data:type_name -> security.IndexMarketData
+	33, // 15: security.Index.constituents:type_name -> security.IndexConstituent
+	0,  // 16: security.SecurityService.GetMarketDays:input_type -> security.GetMarketDaysRequest
+	2,  // 17: security.SecurityService.GetMetrics:input_type -> security.GetMetricsRequest
+	4,  // 18: security.SecurityService.GetSecurities:input_type -> security.GetSecuritiesRequest
+	6,  // 19: security.SecurityService.GetHistoricalData:input_type -> security.GetHistoricalDataRequest
+	8,  // 20: security.SecurityService.UpsertSecurity:input_type -> security.UpsertSecurityRequest
+	10, // 21: security.SecurityService.UpsertSecurityStat:input_type -> security.UpsertSecurityStatRequest
+	12, // 22: security.SecurityService.GetIndices:input_type -> security.GetIndicesRequest
+	14, // 23: security.SecurityService.UpsertIndex:input_type -> security.UpsertIndexRequest
+	16, // 24: security.SecurityService.UpsertIndexStat:input_type -> security.UpsertIndexStatRequest
+	18, // 25: security.SecurityService.GetMarketDataJobs:input_type -> security.GetMarketDataJobsRequest
+	20, // 26: security.SecurityService.UpdateMarketDataJob:input_type -> security.UpdateMarketDataJobRequest
+	22, // 27: security.SecurityService.UpsertExchange:input_type -> security.UpsertExchangeRequest
+	24, // 28: security.SecurityService.GetIndexHistoricalData:input_type -> security.GetIndexHistoricalDataRequest
+	1,  // 29: security.SecurityService.GetMarketDays:output_type -> security.GetMarketDaysResponse
+	3,  // 30: security.SecurityService.GetMetrics:output_type -> security.GetMetricsResponse
+	5,  // 31: security.SecurityService.GetSecurities:output_type -> security.GetSecuritiesResponse
+	7,  // 32: security.SecurityService.GetHistoricalData:output_type -> security.GetHistoricalDataResponse
+	9,  // 33: security.SecurityService.UpsertSecurity:output_type -> security.UpsertSecurityResponse
+	11, // 34: security.SecurityService.UpsertSecurityStat:output_type -> security.UpsertSecurityStatResponse
+	13, // 35: security.SecurityService.GetIndices:output_type -> security.GetIndicesResponse
+	15, // 36: security.SecurityService.UpsertIndex:output_type -> security.UpsertIndexResponse
+	17, // 37: security.SecurityService.UpsertIndexStat:output_type -> security.UpsertIndexStatResponse
+	19, // 38: security.SecurityService.GetMarketDataJobs:output_type -> security.GetMarketDataJobsResponse
+	21, // 39: security.SecurityService.UpdateMarketDataJob:output_type -> security.UpdateMarketDataJobResponse
+	23, // 40: security.SecurityService.UpsertExchange:output_type -> security.UpsertExchangeResponse
+	25, // 41: security.SecurityService.GetIndexHistoricalData:output_type -> security.GetIndexHistoricalDataResponse
+	29, // [29:42] is the sub-list for method output_type
+	16, // [16:29] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_security_service_proto_init() }
@@ -3280,7 +3405,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Security); i {
+			switch v := v.(*GetIndexHistoricalDataRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3292,7 +3417,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*MarketData); i {
+			switch v := v.(*GetIndexHistoricalDataResponse); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3304,7 +3429,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SecurityMetric); i {
+			switch v := v.(*Security); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3316,7 +3441,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[27].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Metric); i {
+			switch v := v.(*MarketData); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3328,7 +3453,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[28].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SecurityStat); i {
+			switch v := v.(*SecurityMetric); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3340,7 +3465,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[29].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*Index); i {
+			switch v := v.(*Metric); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3352,7 +3477,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[30].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*IndexMarketData); i {
+			switch v := v.(*SecurityStat); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3364,7 +3489,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[31].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*IndexConstituent); i {
+			switch v := v.(*Index); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3376,7 +3501,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[32].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*IndexStat); i {
+			switch v := v.(*IndexMarketData); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3388,7 +3513,7 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[33].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*MarketDataJob); i {
+			switch v := v.(*IndexConstituent); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -3400,6 +3525,30 @@ func file_security_service_proto_init() {
 			}
 		}
 		file_security_service_proto_msgTypes[34].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*IndexStat); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_security_service_proto_msgTypes[35].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*MarketDataJob); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_security_service_proto_msgTypes[36].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*Exchange); i {
 			case 0:
 				return &v.state
@@ -3418,7 +3567,7 @@ func file_security_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_security_service_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   35,
+			NumMessages:   37,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

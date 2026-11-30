@@ -58,3 +58,6 @@ func (s *SecurityServiceGoFrServer) UpdateMarketDataJob(ctx *gofr.Context) (any,
 func (s *SecurityServiceGoFrServer) UpsertExchange(ctx *gofr.Context) (any, error) {
 	return &pb.UpsertExchangeResponse{}, nil
 }
+func (s *SecurityServiceGoFrServer) GetIndexHistoricalData(ctx *gofr.Context) (any, error) {
+	return &pb.GetIndexHistoricalDataResponse{}, nil
+}
